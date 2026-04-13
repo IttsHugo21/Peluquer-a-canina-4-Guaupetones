@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guaupetones | Peluquería de Mascotas en Cuarte de Huerva</title>
+    <meta name="description" content="Peluquería de mascotas Guaupetones en Cuarte de Huerva, Zaragoza. Tu mascota en las mejores manos.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#14b8a6', // Teal 500
+                        secondary: '#f97316', // Orange 500
+                        dark: '#1e293b'
+                    },
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Estilos personalizados básicos */
+        body { font-family: 'Nunito', sans-serif; }
+        .page-view { display: none; opacity: 0; transition: opacity 0.3s ease-in-out; }
+        .page-view.active { display: block; opacity: 1; }
+        .glass { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+        .legal-content h2 { font-size: 1.5rem; font-weight: 700; color: #1e293b; margin-top: 2rem; margin-bottom: 1rem; }
+        .legal-content p { margin-bottom: 1rem; color: #475569; line-height: 1.6; }
+        .legal-content ul { list-style-type: disc; margin-left: 1.5rem; margin-bottom: 1rem; color: #475569; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <header class="glass fixed w-full top-0 z-40 border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="navigate('home')">
+                    <i class="fa-solid fa-paw text-primary text-3xl mr-2"></i>
+                    <span class="font-bold text-2xl tracking-tight text-dark">Guau<span class="text-primary">petones</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" onclick="navigate('home')" class="text-slate-600 hover:text-primary font-semibold transition">Inicio</a>
+                    <a href="#servicios" onclick="navigate('home'); setTimeout(()=>document.getElementById('servicios').scrollIntoView(), 100)" class="text-slate-600 hover:text-primary font-semibold transition">Servicios</a>
+                    <a href="#contacto" onclick="navigate('home'); setTimeout(()=>document.getElementById('contacto').scrollIntoView(), 100)" class="text-slate-600 hover:text-primary font-semibold transition">Contacto & Ubicación</a>
+                </nav>
+
+                <!-- CTA & Mobile Menu Button -->
+                <div class="flex items-center">
+                    <a href="tel:624382104" class="hidden md:inline-flex items-center justify-center px-5 py-2.5 border border-transparent text-base font-bold rounded-full text-white bg-secondary hover:bg-orange-600 shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-phone mr-2"></i> 624 38 21 04
+                    </a>
+                    <!-- Mobile button -->
+                    <button id="mobile-menu-btn" class="md:hidden ml-4 text-slate-600 hover:text-primary focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 shadow-lg absolute w-full">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#" onclick="navigate('home'); toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-primary hover:bg-slate-50">Inicio</a>
+                <a href="#servicios" onclick="navigate('home'); toggleMobileMenu(); setTimeout(()=>document.getElementById('servicios').scrollIntoView(), 100)" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-primary hover:bg-slate-50">Servicios</a>
+                <a href="#contacto" onclick="navigate('home'); toggleMobileMenu(); setTimeout(()=>document.getElementById('contacto').scrollIntoView(), 100)" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-primary hover:bg-slate-50">Contacto</a>
+                <a href="tel:624382104" class="block px-3 py-2 rounded-md text-base font-bold text-secondary">
+                    <i class="fa-solid fa-phone mr-2"></i> Llamar ahora
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow pt-20">
+        
+        <!-- ======================= -->
+        <!-- VISTA: HOME (Principal) -->
+        <!-- ======================= -->
+        <div id="home" class="page-view active">
+            
+            <!-- Hero Section -->
+            <section class="relative bg-white overflow-hidden">
+                <div class="max-w-7xl mx-auto">
+                    <div class="relative z-10 pb-8 bg-white sm:pb-16 md:pb-20 lg:max-w-2xl lg:w-full lg:pb-28 xl:pb-32 pt-10 sm:pt-16">
+                        <main class="mt-10 mx-auto max-w-7xl px-4 sm:mt-12 sm:px-6 md:mt-16 lg:mt-20 lg:px-8 xl:mt-28">
+                            <div class="sm:text-center lg:text-left">
+                                <!-- Rating Badge -->
+                                <div class="inline-flex items-center px-4 py-2 rounded-full bg-yellow-50 text-yellow-700 font-semibold text-sm mb-6 shadow-sm border border-yellow-100">
+                                    <span class="mr-2 text-yellow-400">
+                                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                    </span>
+                                    5.0 (31 Reseñas en Google)
+                                </div>
+                                
+                                <h1 class="text-4xl tracking-tight font-extrabold text-slate-900 sm:text-5xl md:text-6xl">
+                                    <span class="block xl:inline">El mejor estilo para</span>
+                                    <span class="block text-primary">tu mejor amigo</span>
+                                </h1>
+                                <p class="mt-3 text-base text-slate-500 sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0">
+                                    En <strong>Guaupetones</strong> somos especialistas en peluquería canina y felina. Brindamos un trato amoroso, profesional y sin estrés para que tu mascota luzca espectacular.
+                                </p>
+                                <div class="mt-5 sm:mt-8 sm:flex sm:justify-center lg:justify-start">
+                                    <div class="rounded-full shadow-lg">
+                                        <a href="tel:624382104" class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-bold rounded-full text-white bg-primary hover:bg-teal-600 md:py-4 md:text-lg transition transform hover:-translate-y-1">
+                                            Reserva su cita <i class="fa-solid fa-calendar-check ml-2"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </main>
+                    </div>
+                </div>
+                <div class="lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2">
+                    <img class="h-56 w-full object-cover sm:h-72 md:h-96 lg:w-full lg:h-full" src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Perro feliz en la peluquería">
+                </div>
+            </section>
+
+            <!-- Servicios Section -->
+            <section id="servicios" class="py-16 bg-slate-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center">
+                        <h2 class="text-base text-primary font-semibold tracking-wide uppercase">Nuestros Servicios</h2>
+                        <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+                            Cuidado completo y profesional
+                        </p>
+                    </div>
+
+                    <div class="mt-12 grid gap-8 grid-cols-1 md:grid-cols-3">
+                        <!-- Card 1 -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 text-center hover:shadow-md transition">
+                            <div class="w-16 h-16 mx-auto bg-teal-50 text-primary rounded-full flex items-center justify-center text-2xl mb-4">
+                                <i class="fa-solid fa-bath"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Baño y Secado</h3>
+                            <p class="text-slate-500">Champús de alta gama adaptados al tipo de piel y manto de tu mascota. Secado a mano para minimizar el estrés.</p>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 text-center hover:shadow-md transition">
+                            <div class="w-16 h-16 mx-auto bg-orange-50 text-secondary rounded-full flex items-center justify-center text-2xl mb-4">
+                                <i class="fa-solid fa-scissors"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Corte de Pelo</h3>
+                            <p class="text-slate-500">Corte a tijera, a máquina o técnica de stripping. Nos adaptamos al estándar de la raza o a tus preferencias.</p>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 text-center hover:shadow-md transition">
+                            <div class="w-16 h-16 mx-auto bg-teal-50 text-primary rounded-full flex items-center justify-center text-2xl mb-4">
+                                <i class="fa-solid fa-spa"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Higiene Completa</h3>
+                            <p class="text-slate-500">Incluye corte de uñas, limpieza de oídos, vaciado de glándulas y arreglo de almohadillas para un bienestar total.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ubicación e Información -->
+            <section id="contacto" class="py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="bg-slate-900 rounded-3xl overflow-hidden shadow-2xl flex flex-col lg:flex-row">
+                        <!-- Info -->
+                        <div class="w-full lg:w-1/2 p-10 lg:p-16 text-white flex flex-col justify-center">
+                            <h2 class="text-3xl font-extrabold mb-6">Visítanos en Cuarte de Huerva</h2>
+                            
+                            <ul class="space-y-6">
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-location-dot text-primary text-xl mt-1 mr-4"></i>
+                                    <div>
+                                        <p class="font-bold text-lg">Dirección</p>
+                                        <p class="text-slate-300">C. de Ramón y Cajal, 32<br>50410 Cuarte de Huerva, Zaragoza</p>
+                                        <a href="https://maps.google.com/?q=C.+de+Ramón+y+Cajal,+32,+50410+Cuarte+de+Huerva,+Zaragoza" target="_blank" class="text-primary hover:text-teal-300 text-sm font-semibold mt-1 inline-block">Cómo llegar <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-clock text-primary text-xl mt-1 mr-4"></i>
+                                    <div>
+                                        <p class="font-bold text-lg">Horario</p>
+                                        <p class="text-slate-300">Abierto · Cierre: 18:00</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-phone text-primary text-xl mt-1 mr-4"></i>
+                                    <div>
+                                        <p class="font-bold text-lg">Teléfono / Reservas</p>
+                                        <p class="text-slate-300 text-2xl font-bold tracking-wider mt-1">624 38 21 04</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <!-- Mapa -->
+                        <div class="w-full lg:w-1/2 h-80 lg:h-auto min-h-[400px]">
+                            <!-- Google Maps Iframe (búsqueda genérica para no requerir API Key) -->
+                            <iframe 
+                                src="https://maps.google.com/maps?q=C.%20de%20Ram%C3%B3n%20y%20Cajal,%2032,%2050410%20Cuarte%20de%20Huerva,%20Zaragoza&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                                width="100%" 
+                                height="100%" 
+                                frameborder="0" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                aria-hidden="false" 
+                                tabindex="0"
+                                class="w-full h-full grayscale-[20%] contrast-125">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ======================= -->
+        <!-- VISTA: AVISO LEGAL      -->
+        <!-- ======================= -->
+        <div id="aviso-legal" class="page-view py-16 bg-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 legal-content">
+                <h1 class="text-3xl font-extrabold text-slate-900 mb-8 border-b pb-4">Aviso Legal</h1>
+                
+                <h2>1. Datos identificativos</h2>
+                <p>En cumplimiento con el deber de información recogido en artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico (LSSICE), se reflejan los siguientes datos: la empresa titular de dominio web es Guaupetones (en adelante, La Peluquería), con domicilio a estos efectos en C. de Ramón y Cajal, 32, 50410 Cuarte de Huerva, Zaragoza. Correo electrónico de contacto: contacto@guaupetones.com. Teléfono: 624 38 21 04.</p>
+
+                <h2>2. Usuarios</h2>
+                <p>El acceso y/o uso de este portal atribuye la condición de USUARIO, que acepta, desde dicho acceso y/o uso, las Condiciones Generales de Uso aquí reflejadas. Las citadas Condiciones serán de aplicación independientemente de las Condiciones Generales de Contratación que en su caso resulten de obligado cumplimiento.</p>
+
+                <h2>3. Uso del portal</h2>
+                <p>La web proporciona el acceso a multitud de informaciones, servicios, programas o datos (en adelante, "los contenidos") en Internet pertenecientes a La Peluquería o a sus licenciantes a los que el USUARIO pueda tener acceso. El USUARIO asume la responsabilidad del uso del portal.</p>
+
+                <h2>4. Propiedad intelectual e industrial</h2>
+                <p>La Peluquería por sí o como cesionaria, es titular de todos los derechos de propiedad intelectual e industrial de su página web, así como de los elementos contenidos en la misma (a título enunciativo, imágenes, sonido, audio, vídeo, software o textos; marcas o logotipos, combinaciones de colores, estructura y diseño, etc.). Todos los derechos reservados.</p>
+
+                <h2>5. Exclusión de garantías y responsabilidad</h2>
+                <p>La Peluquería no se hace responsable, en ningún caso, de los daños y perjuicios de cualquier naturaleza que pudieran ocasionar, a título enunciativo: errores u omisiones en los contenidos, falta de disponibilidad del portal o la transmisión de virus o programas maliciosos o lesivos en los contenidos, a pesar de haber adoptado todas las medidas tecnológicas necesarias para evitarlo.</p>
+                
+                <div class="mt-10 text-center">
+                    <button onclick="navigate('home')" class="text-primary hover:text-teal-700 font-bold"><i class="fa-solid fa-arrow-left mr-2"></i> Volver a inicio</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================= -->
+        <!-- VISTA: PRIVACIDAD       -->
+        <!-- ======================= -->
+        <div id="privacidad" class="page-view py-16 bg-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 legal-content">
+                <h1 class="text-3xl font-extrabold text-slate-900 mb-8 border-b pb-4">Política de Privacidad</h1>
+
+                <h2>1. Responsable del Tratamiento</h2>
+                <p>Identidad: Guaupetones<br>
+                Dirección: C. de Ramón y Cajal, 32, 50410 Cuarte de Huerva, Zaragoza<br>
+                Teléfono: 624 38 21 04<br>
+                Correo electrónico: contacto@guaupetones.com</p>
+
+                <h2>2. Finalidad del tratamiento de los datos</h2>
+                <p>En Guaupetones tratamos la información que nos facilitan las personas interesadas con el fin de prestar los servicios solicitados de peluquería canina y felina, así como para gestionar la facturación y enviar comunicaciones comerciales sobre nuestros servicios (si el usuario ha dado su consentimiento para ello).</p>
+
+                <h2>3. Tiempo de conservación</h2>
+                <p>Los datos personales proporcionados se conservarán mientras se mantenga la relación comercial o durante los años necesarios para cumplir con las obligaciones legales (por ejemplo, normativa fiscal y contable).</p>
+
+                <h2>4. Legitimación</h2>
+                <p>La base legal para el tratamiento de sus datos es la ejecución del contrato de prestación de servicios y el consentimiento expreso del interesado.</p>
+
+                <h2>5. Destinatarios</h2>
+                <p>Los datos no se cederán a terceros salvo en los casos en que exista una obligación legal.</p>
+
+                <h2>6. Derechos de los usuarios (Derechos ARCO)</h2>
+                <p>Cualquier persona tiene derecho a obtener confirmación sobre si en Guaupetones estamos tratando datos personales que les conciernan, o no. Las personas interesadas tienen derecho a:</p>
+                <ul>
+                    <li>Acceder a sus datos personales.</li>
+                    <li>Solicitar la rectificación de los datos inexactos.</li>
+                    <li>Solicitar su supresión cuando, entre otros motivos, los datos ya no sean necesarios.</li>
+                    <li>Oponerse al tratamiento.</li>
+                    <li>Solicitar la limitación del tratamiento.</li>
+                    <li>Portabilidad de los datos.</li>
+                </ul>
+                <p>Puede ejercer estos derechos dirigiendo un escrito a la dirección postal o correo electrónico indicados en el punto 1, adjuntando copia de su DNI.</p>
+                
+                <div class="mt-10 text-center">
+                    <button onclick="navigate('home')" class="text-primary hover:text-teal-700 font-bold"><i class="fa-solid fa-arrow-left mr-2"></i> Volver a inicio</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================= -->
+        <!-- VISTA: COOKIES          -->
+        <!-- ======================= -->
+        <div id="cookies" class="page-view py-16 bg-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 legal-content">
+                <h1 class="text-3xl font-extrabold text-slate-900 mb-8 border-b pb-4">Política de Cookies</h1>
+
+                <h2>1. ¿Qué son las cookies?</h2>
+                <p>Una cookie es un fichero que se descarga en su ordenador al acceder a determinadas páginas web. Las cookies permiten a una página web, entre otras cosas, almacenar y recuperar información sobre los hábitos de navegación de un usuario o de su equipo y, dependiendo de la información que contengan y de la forma en que utilice su equipo, pueden utilizarse para reconocer al usuario.</p>
+
+                <h2>2. ¿Qué tipos de cookies utiliza esta página web?</h2>
+                <ul>
+                    <li><strong>Cookies técnicas:</strong> Son aquellas que permiten al usuario la navegación a través de una página web, plataforma o aplicación y la utilización de las diferentes opciones o servicios que en ella existan. (Son necesarias).</li>
+                    <li><strong>Cookies de análisis:</strong> Son aquellas que, bien tratadas por nosotros o por terceros, nos permiten cuantificar el número de usuarios y así realizar la medición y análisis estadístico de la utilización que hacen los usuarios del servicio ofertado. (Requieren consentimiento).</li>
+                </ul>
+
+                <h2>3. Gestión de cookies</h2>
+                <p>El usuario puede permitir, bloquear o eliminar las cookies instaladas en su equipo mediante la configuración de las opciones del navegador instalado en su ordenador:</p>
+                <ul>
+                    <li><strong>Chrome:</strong> Configuración -> Mostrar opciones avanzadas -> Privacidad -> Configuración de contenido.</li>
+                    <li><strong>Firefox:</strong> Herramientas -> Opciones -> Privacidad -> Historial -> Configuración Personalizada.</li>
+                    <li><strong>Safari:</strong> Preferencias -> Seguridad.</li>
+                    <li><strong>Edge:</strong> Configuración -> Privacidad, búsqueda y servicios.</li>
+                </ul>
+                <p>Si decide bloquear las cookies técnicas, es posible que algunas funcionalidades de la web no operen correctamente.</p>
+                
+                <h2>4. Modificación de opciones de cookies en esta web</h2>
+                <p>Puede revocar su consentimiento o modificar sus preferencias en cualquier momento haciendo clic en el siguiente botón:</p>
+                <button onclick="resetCookies()" class="mt-4 px-4 py-2 bg-slate-200 text-slate-800 rounded hover:bg-slate-300 transition font-semibold">Configurar Cookies de nuevo</button>
+
+                <div class="mt-10 text-center">
+                    <button onclick="navigate('home')" class="text-primary hover:text-teal-700 font-bold"><i class="fa-solid fa-arrow-left mr-2"></i> Volver a inicio</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 mt-auto border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Columna 1 -->
+            <div>
+                <span class="font-bold text-2xl tracking-tight text-white mb-4 block">Guau<span class="text-primary">petones</span></span>
+                <p class="text-sm">Tu peluquería de mascotas de confianza en Cuarte de Huerva. Trato cariñoso y acabados de exposición para perros y gatos.</p>
+                <div class="mt-4 flex space-x-4">
+                    <a href="#" class="text-slate-400 hover:text-white transition"><i class="fa-brands fa-facebook text-xl"></i></a>
+                    <a href="#" class="text-slate-400 hover:text-white transition"><i class="fa-brands fa-instagram text-xl"></i></a>
+                    <a href="#" class="text-slate-400 hover:text-white transition"><i class="fa-brands fa-whatsapp text-xl"></i></a>
+                </div>
+            </div>
+            
+            <!-- Columna 2 -->
+            <div>
+                <h3 class="text-white font-bold mb-4">Contacto</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><i class="fa-solid fa-location-dot w-5 text-center text-primary mr-2"></i> C. de Ramón y Cajal, 32, 50410 Cuarte</li>
+                    <li><i class="fa-solid fa-phone w-5 text-center text-primary mr-2"></i> 624 38 21 04</li>
+                    <li><i class="fa-solid fa-clock w-5 text-center text-primary mr-2"></i> Lunes a Viernes hasta las 18:00</li>
+                </ul>
+            </div>
+
+            <!-- Columna 3 -->
+            <div>
+                <h3 class="text-white font-bold mb-4">Legal</h3>
+                <ul class="space-y-2 text-sm flex flex-col items-start">
+                    <li><button onclick="navigate('aviso-legal')" class="hover:text-primary transition">Aviso Legal</button></li>
+                    <li><button onclick="navigate('privacidad')" class="hover:text-primary transition">Política de Privacidad</button></li>
+                    <li><button onclick="navigate('cookies')" class="hover:text-primary transition">Política de Cookies</button></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-8 border-t border-slate-800 text-sm text-center">
+            <p>&copy; <span id="year"></span> Guaupetones. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- BANNER DE COOKIES (1ª Capa) -->
+    <div id="cookie-banner" class="fixed bottom-0 w-full bg-slate-900 text-white p-6 shadow-2xl z-50 transform translate-y-full transition-transform duration-500 ease-in-out border-t-4 border-primary">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="text-sm md:text-base text-slate-300 max-w-3xl">
+                <p class="font-bold text-white mb-1"><i class="fa-solid fa-cookie-bite text-secondary mr-2"></i> Su privacidad es importante</p>
+                Utilizamos cookies propias y de terceros para analizar nuestros servicios y mostrarte publicidad relacionada con tus preferencias en base a un perfil elaborado a partir de tus hábitos de navegación. Puedes aceptar todas las cookies, rechazarlas o configurar su uso. Más información en nuestra <button onclick="navigate('cookies'); document.getElementById('cookie-banner').classList.add('translate-y-full');" class="text-primary underline hover:text-teal-400">Política de Cookies</button.
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto shrink-0">
+                <button onclick="acceptCookies()" class="bg-primary hover:bg-teal-600 text-white px-6 py-2.5 rounded-full font-bold transition whitespace-nowrap">Aceptar todas</button>
+                <button onclick="rejectCookies()" class="bg-slate-700 hover:bg-slate-600 text-white px-6 py-2.5 rounded-full font-bold transition whitespace-nowrap border border-slate-600">Rechazar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Actualizar año del copyright
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // ----------------------------------------------------
+        // SISTEMA DE NAVEGACIÓN INTERNA (Router SPA)
+        // ----------------------------------------------------
+        function navigate(viewId) {
+            // Ocultar todas las vistas
+            document.querySelectorAll('.page-view').forEach(el => {
+                el.classList.remove('active');
+            });
+            // Mostrar la vista seleccionada
+            const target = document.getElementById(viewId);
+            if (target) {
+                target.classList.add('active');
+            }
+            // Scroll hacia arriba
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ----------------------------------------------------
+        // MENÚ MÓVIL
+        // ----------------------------------------------------
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', toggleMobileMenu);
+
+        function toggleMobileMenu() {
+            menu.classList.toggle('hidden');
+        }
+
+        // ----------------------------------------------------
+        // SISTEMA DE COOKIES
+        // ----------------------------------------------------
+        const cookieBanner = document.getElementById('cookie-banner');
+        
+        function checkCookies() {
+            const consent = localStorage.getItem('guaupetones_cookie_consent');
+            if (!consent) {
+                // Si no hay consentimiento previo, mostrar banner tras pequeño delay
+                setTimeout(() => {
+                    cookieBanner.classList.remove('translate-y-full');
+                }, 1000);
+            } else if (consent === 'accepted') {
+                // Aquí se cargarían los scripts analíticos (Google Analytics, etc.)
+                console.log('Cookies analíticas activadas.');
+            }
+        }
+
+        function acceptCookies() {
+            localStorage.setItem('guaupetones_cookie_consent', 'accepted');
+            cookieBanner.classList.add('translate-y-full');
+            console.log('Cookies aceptadas.');
+            // Aquí inyectarías los scripts de terceros
+        }
+
+        function rejectCookies() {
+            localStorage.setItem('guaupetones_cookie_consent', 'rejected');
+            cookieBanner.classList.add('translate-y-full');
+            console.log('Cookies rechazadas.');
+        }
+
+        function resetCookies() {
+            localStorage.removeItem('guaupetones_cookie_consent');
+            cookieBanner.classList.remove('translate-y-full');
+            alert('Preferencias restablecidas. Por favor, vuelva a elegir en el banner inferior.');
+            navigate('home');
+        }
+
+        // Inicializar comprobación de cookies
+        window.addEventListener('load', checkCookies);
+
+    </script>
+</body>
+</html>
